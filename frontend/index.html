@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudentHub - Day 25</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f0f4f8;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #15803d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Welcome to StudentHub</h1>
+
+        <h3>Day 25 - Docker Networking Project</h3>
+
+        <p>Learning how Frontend and Backend communicate using Docker Networking.</p>
+
+        <button onclick="getBackendData()">
+            Check Backend Connection
+        </button>
+
+        <div id="result">Waiting for backend connection...</div>
+    </div>
+
+    <script>
+        async function getBackendData() {
+            const result = document.getElementById("result");
+
+            try {
+                const response = await fetch("/api");
+                const data = await response.json();
+
+                result.innerHTML =
+                    "Project: " + data.project +
+                    "<br>Message: " + data.message +
+                    "<br>Status: " + data.status;
+            } catch (error) {
+                result.innerHTML = "Backend connection failed!";
+            }
+        }
+    </script>
+</body>
+</html>
